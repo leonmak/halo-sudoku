@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+.pytest_cache/
+
+# training checkpoints and model backups (large, local only)
+tools/cards/runs/
