@@ -26,8 +26,8 @@ camera message format (`0x07` chunks, `0x08` end). Everything runs on the phone:
    are ignored. In the test photo, pencil scored 25–26 and print 77–98.
 3. **Read the digits** with PaddleOCR's **PP-OCRv5 mobile** text recognizer (Apache-2.0, from Hugging Face),
    run on the phone by ONNX Runtime (`PaddleDigitReader`). Each filled cell goes in as a 48×48 image.
-   The model's output layer is trimmed to "blank" plus 1–9 (`tools/slim_ppocr.py`): 16.5 MB → 7.6 MB, same
-   answers. Cells it's less than 80% sure of, and the less sure of any two that clash, go to ML Kit's text
+   The model's output layer is trimmed to "blank" plus 1–9 (`tools/slim_ppocr.py`): 16.5 MB → 7.6 MB, and
+   its weights are stored as float16 (`tools/fp16_weights.py`): 3.9 MB, same answers. Cells it's less than 80% sure of, and the less sure of any two that clash, go to ML Kit's text
    recognizer as a fallback (`MlKitReader`, digits lined up in a strip).
 4. **Which way up.** Digit shapes say whether the grid is sideways (printed digits are taller than wide).
    Then the cells are read as they are and half-turned. The orientation the model is most confident in wins:
@@ -44,8 +44,8 @@ Tap one and pick the right digit; it re-solves and sends the answer to the glass
 Everything after the photo runs on the phone, offline. **Use a photo** (or sharing a photo into the app) goes
 through the same steps as a photo from the glasses.
 - **Grid finding and solving:** plain Kotlin, no model.
-- **Digit reading:** the trimmed PaddleOCR model (7.6 MB) on ONNX Runtime (about 18 MB of native code on
-  arm64), plus ML Kit as the fallback (about 12 MB). The release APK is 53 MB and carries only arm64-v8a
+- **Digit reading:** the trimmed PaddleOCR model (3.9 MB) on ONNX Runtime (about 18 MB of native code on
+  arm64), plus ML Kit as the fallback (about 12 MB). The release APK is 43 MB and carries only arm64-v8a
   (phones, and emulators on Apple silicon). Debug builds add x86_64 for emulators on Intel and are unminified,
   so they're over twice that size.
 - **Speed on an ASUS Zenfone 10:** 0.6 s per photo (0.4 s of it reading the cells). The first read after

@@ -26,3 +26,6 @@ house and hole-card test photos) are still missed.
 
 Input `image` [1,3,480,640] RGB, ImageNet-normalised. Outputs: `heat` [1,52,60,80] (sigmoid),
 `size` [1,2,60,80], `offset` [1,2,60,80]. Classes: rank*4+suit, ranks 2..A, suits s h d c.
+
+Stored with float16 weights (`tools/fp16_weights.py`, 13.6 -> 6.9 MB). It still computes in float32;
+the scores above are unchanged (702/706 found, 0 wrong on the held-out photos).
