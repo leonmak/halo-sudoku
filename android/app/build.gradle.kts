@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -19,11 +21,27 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
 
+    // Release key: a properties file (storeFile, storePassword, keyAlias, keyPassword) kept outside
+    // the repo, at $HALO_SIGNING or ~/.android/halo-sudoku-release.properties. Without it, release
+    // builds are signed with the debug key, which is fine for building it yourself.
+    val signingProps = file(System.getenv("HALO_SIGNING")
+        ?: "${System.getProperty("user.home")}/.android/halo-sudoku-release.properties")
+    signingConfigs {
+        if (signingProps.exists()) create("release") {
+            val p = Properties().apply { signingProps.inputStream().use { load(it) } }
+            storeFile = file(p.getProperty("storeFile"))
+            storePassword = p.getProperty("storePassword")
+            keyAlias = p.getProperty("keyAlias")
+            keyPassword = p.getProperty("keyPassword")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 

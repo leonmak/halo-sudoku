@@ -51,10 +51,21 @@ through the same steps as a photo from the glasses.
 - **Speed on an ASUS Zenfone 10:** 0.6 s per photo (0.4 s of it reading the cells). The first read after
   launch takes about 2 s while the model loads.
 
-## Use
+## Install
+**From a release:** download `halo-sudoku-<version>.apk` from
+[Releases](https://github.com/leonmak/halo-sudoku/releases/latest) on the phone and open it. Android asks
+you to allow installs from your browser or file manager the first time. It runs on Android 10 or newer, on
+64-bit ARM phones. Later releases are signed with the same key, so they install over the old version and keep
+your settings.
+
+**From source:** with the Android SDK installed,
 ```bash
-cd android && ./gradlew :app:installDebug
+cd android && ./gradlew :app:installDebug      # or :app:assembleRelease for a minified APK
 ```
+Release builds use the key described by `~/.android/halo-sudoku-release.properties` (or the file in
+`$HALO_SIGNING`) if there is one, and the debug key if not.
+
+## Use
 - Open **Halo Sudoku** and grant Bluetooth and notifications. Android asks to pair with the glasses the first
   time (hold their button 5 s if they're bonded to another phone).
 - **On the glasses:** press = take a photo, double press = show the answer again, hold = clear.
