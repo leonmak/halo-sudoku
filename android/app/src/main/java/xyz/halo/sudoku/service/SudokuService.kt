@@ -32,8 +32,6 @@ class SudokuService : LifecycleService() {
     override fun onCreate() {
         super.onCreate()
         Session.init(this)
-        Modes.init(this)
-        PokerSession.init(this)
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel(CH_SERVICE, getString(R.string.channel_service), NotificationManager.IMPORTANCE_MIN))
         goForeground()
@@ -47,10 +45,7 @@ class SudokuService : LifecycleService() {
         lifecycleScope.launch { halo.events.collect(::onEvent) }
         lifecycleScope.launch { halo.photoBytes.collect(Session::receiving) }
         lifecycleScope.launch {
-            halo.photos.collect { jpeg ->
-                if (Modes.mode.value == Mode.Sudoku) Session.fromJpeg(jpeg)
-                else android.graphics.BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size)?.let(PokerSession::fromPhoto)
-            }
+            halo.photos.collect(Session::fromJpeg)
         }
         if (hasBluetoothPermission(this)) halo.start(prefs.getString("glasses", null))
     }
@@ -74,22 +69,10 @@ class SudokuService : LifecycleService() {
     }
 
     private fun onReady() {
-        if (Modes.mode.value == Mode.Poker) PokerSession.showOnGlasses()
-        else halo.show(SudokuProtocol.message(SudokuProtocol.COLOR_INFO, "Sudoku ready", "press to take a photo", 4))
+        halo.show(SudokuProtocol.message(SudokuProtocol.COLOR_INFO, "Sudoku ready", "press to take a photo", 4))
     }
 
     private fun onEvent(e: E) {
-        if (Modes.mode.value == Mode.Poker) {
-            // A press photographs the cards (read when the photo arrives); double press shows the odds again; hold starts a new hand.
-            when (e) {
-                E.Capturing -> Session.receiving(0)
-                E.DoublePress -> PokerSession.showOnGlasses()
-                E.LongPress -> PokerSession.newHand()
-                is E.Error -> Session.note("glasses: ${e.message}")
-                E.Ready -> Unit
-            }
-            return
-        }
         when (e) {
             E.Capturing -> Session.receiving(0)
             E.LongPress -> Session.clear()

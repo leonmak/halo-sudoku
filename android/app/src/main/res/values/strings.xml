@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Halo Table</string>
+    <string name="app_name">Halo Sudoku</string>
     <string name="channel_service">Glasses connection</string>
-    <string name="service_text">Sudoku and poker help on your glasses</string>
+    <string name="service_text">Sudoku help on your glasses</string>
 </resources>

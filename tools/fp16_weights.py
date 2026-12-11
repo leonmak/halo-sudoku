@@ -6,10 +6,9 @@ Only the stored weights lose precision (float16 keeps ~3 significant digits); ev
 still runs in float32, and ONNX Runtime folds the casts away when it loads the model, so speed is
 unchanged. Models older than opset 11 are upgraded to opset 13 first.
 
-Used on assets/cards/cards.onnx (13.6 -> 6.9 MB: 702/706 cards on the 167 held-out RF100 photos,
-0 wrong, as before) and assets/ppocr/rec_digits.onnx (7.6 -> 3.9 MB: 140/140 digits in
-PaddleReaderTest, as before). 8-bit quantization was tried too: it made the digit model unsure of
-most digits and the card model ~40% slower, so it isn't used.
+Used on assets/ppocr/rec_digits.onnx (7.6 -> 3.9 MB: 140/140 digits in PaddleReaderTest, as
+before). 8-bit quantization was tried too: it made the digit model unsure of most digits, so it
+isn't used.
 """
 import os, sys
 import numpy as np, onnx

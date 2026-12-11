@@ -7,5 +7,3 @@ local.properties
 __pycache__/
 .pytest_cache/
 
-# training checkpoints and model backups (large, local only)
-tools/cards/runs/

@@ -45,7 +45,7 @@ Everything after the photo runs on the phone, offline. **Use a photo** (or shari
 through the same steps as a photo from the glasses.
 - **Grid finding and solving:** plain Kotlin, no model.
 - **Digit reading:** the trimmed PaddleOCR model (3.9 MB) on ONNX Runtime (about 18 MB of native code on
-  arm64), plus ML Kit as the fallback (about 12 MB). The release APK is 43 MB and carries only arm64-v8a
+  arm64), plus ML Kit as the fallback (about 12 MB). The release APK is 36 MB and carries only arm64-v8a
   (phones, and emulators on Apple silicon). Debug builds add x86_64 for emulators on Intel and are unminified,
   so they're over twice that size.
 - **Speed on an ASUS Zenfone 10:** 0.6 s per photo (0.4 s of it reading the cells). The first read after

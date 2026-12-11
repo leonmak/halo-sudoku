@@ -82,8 +82,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         Session.init(this)
-        xyz.halo.sudoku.service.Modes.init(this)
-        xyz.halo.sudoku.service.PokerSession.init(this)
         if (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) {
             Session.debugDir = java.io.File(filesDir, "debug")
         }
@@ -107,11 +105,7 @@ class MainActivity : ComponentActivity() {
         if (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) {
             intent?.getStringExtra("debug_image")?.let { path ->
                 val bmp = BitmapFactory.decodeFile(path)
-                when {
-                    bmp == null -> Session.note("debug_image: can't open $path")
-                    xyz.halo.sudoku.service.Modes.mode.value == xyz.halo.sudoku.service.Mode.Poker -> xyz.halo.sudoku.service.PokerSession.fromPhoto(bmp)
-                    else -> Session.fromBitmap(bmp)
-                }
+                if (bmp == null) Session.note("debug_image: can't open $path") else Session.fromBitmap(bmp)
             }
         }
     }
@@ -145,7 +139,6 @@ private fun Screen() {
     val status by Session.status.collectAsStateWithLifecycle()
     val puzzle by Session.puzzle.collectAsStateWithLifecycle()
     val log by Session.log.collectAsStateWithLifecycle()
-    val mode by xyz.halo.sudoku.service.Modes.mode.collectAsStateWithLifecycle()
     var selected by remember { mutableStateOf<Int?>(null) }
     var showLog by rememberSaveable { mutableStateOf(false) }
 
@@ -160,7 +153,7 @@ private fun Screen() {
             Session.note("photo picker: got ${uri.authority}")
             decode(context, uri)?.let {
                 selected = null
-                if (mode == xyz.halo.sudoku.service.Mode.Poker) xyz.halo.sudoku.service.PokerSession.fromPhoto(it) else Session.fromBitmap(it)
+                Session.fromBitmap(it)
             }
         }
     }
@@ -178,26 +171,6 @@ private fun Screen() {
                 }
             }
             item {
-                // Which game the glasses help with.
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (m in xyz.halo.sudoku.service.Mode.entries) {
-                        if (m == mode) Button(onClick = {}) { Text(m.name) }
-                        else OutlinedButton(onClick = { xyz.halo.sudoku.service.Modes.set(m) }) { Text(m.name) }
-                    }
-                }
-            }
-            if (mode == xyz.halo.sudoku.service.Mode.Poker) {
-                item {
-                    Section("Glasses") {
-                        Text(glassesText(glasses), color = if (glasses == GlassesState.Ready) Solved else Color.Unspecified)
-                        if (glasses == GlassesState.Off) OutlinedButton(onClick = { SudokuService.start(context, SudokuService.ACTION_GLASSES_ON) }) {
-                            Text("Connect")
-                        }
-                    }
-                }
-                item { PokerScreen(onScan = { pick.launch("image/*") }) }
-            }
-            if (mode == xyz.halo.sudoku.service.Mode.Sudoku) item {
                 Section("Glasses") {
                     Text(glassesText(glasses), color = if (glasses == GlassesState.Ready) Solved else Color.Unspecified)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -213,8 +186,8 @@ private fun Screen() {
                         style = MaterialTheme.typography.bodySmall)
                 }
             }
-            if (mode == xyz.halo.sudoku.service.Mode.Sudoku) item { StatusLine(status) }
-            if (mode == xyz.halo.sudoku.service.Mode.Sudoku) puzzle?.let { p ->
+            item { StatusLine(status) }
+            puzzle?.let { p ->
                 p.photo?.let { item { PhotoCard(p) } }
                 item { GridCard(p, selected) { selected = if (selected == it) null else it } }
                 selected?.let { i ->

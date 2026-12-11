@@ -45,16 +45,6 @@ object Images {
         return Bitmap.createBitmap(argb, g.w, g.h, Bitmap.Config.ARGB_8888)
     }
 
-    /** A bitmap as RGB, scaled so the longer side is at most [maxSide]. */
-    fun toColor(b: Bitmap, maxSide: Int = 1600): xyz.halo.sudoku.vision.ColorImage {
-        val f = maxOf(b.width, b.height).toDouble() / maxSide
-        val src = if (f > 1) Bitmap.createScaledBitmap(b, (b.width / f).toInt(), (b.height / f).toInt(), true) else b
-        val px = IntArray(src.width * src.height)
-        src.getPixels(px, 0, src.width, 0, 0, src.width, src.height)
-        return xyz.halo.sudoku.vision.ColorImage(src.width, src.height,
-            IntArray(px.size) { (px[it] shr 16) and 255 }, IntArray(px.size) { (px[it] shr 8) and 255 }, IntArray(px.size) { px[it] and 255 })
-    }
-
     /** Luminance of a bitmap, scaled so the longer side is at most [maxSide]. */
     fun toGray(b: Bitmap, maxSide: Int = 1600): Gray {
         val f = maxOf(b.width, b.height).toDouble() / maxSide
