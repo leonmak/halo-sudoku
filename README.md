@@ -7,6 +7,19 @@ grid appears on the glasses a few seconds later.
 Halo (sudoku.lua) ──BLE: 640 px JPEG──► Android: find grid → read digits → solve ──BLE──► Halo draws the answer
 ```
 
+<table>
+<tr>
+<td width="33%"><img src="docs/app_photo_read.png" alt="The app with a newspaper sudoku photo: the grid outlined in green, the solved grid below"></td>
+<td width="33%"><img src="docs/app_solved.png" alt="The solved grid on the phone: printed digits in black, answers in green"></td>
+<td width="33%"><img src="docs/glasses_grid_preview.png" alt="Rendered preview of the answer grid on the glasses' round display"></td>
+</tr>
+<tr>
+<td>The phone finds the grid in the photo (a newspaper puzzle with pencil notes)…</td>
+<td>…reads the printed digits (black) and solves it (green).</td>
+<td>On the glasses: printed digits grey, answers green (a rendered preview of the round display, not a photo).</td>
+</tr>
+</table>
+
 Pairing with the glasses, the Lua upload and ACK-paced messaging are handled by `HaloLink`.
 The photo uses brilliant-msg's
 camera message format (`0x07` chunks, `0x08` end). Everything runs on the phone: no server, no network.
