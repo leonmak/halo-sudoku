@@ -45,9 +45,9 @@ Everything after the photo runs on the phone, offline. **Use a photo** (or shari
 through the same steps as a photo from the glasses.
 - **Grid finding and solving:** plain Kotlin, no model.
 - **Digit reading:** the trimmed PaddleOCR model (7.6 MB) on ONNX Runtime (about 18 MB of native code on
-  arm64), plus ML Kit as the fallback (about 12 MB). The build includes only arm64-v8a (phones) and x86_64
-  (emulator). The debug APK is 98 MB because it carries both CPU types and is unminified; a Play build
-  for one phone is about 40 MB.
+  arm64), plus ML Kit as the fallback (about 12 MB). The release APK is 53 MB and carries only arm64-v8a
+  (phones, and emulators on Apple silicon). Debug builds add x86_64 for emulators on Intel and are unminified,
+  so they're over twice that size.
 - **Speed on an ASUS Zenfone 10:** 0.6 s per photo (0.4 s of it reading the cells). The first read after
   launch takes about 2 s while the model loads.
 
@@ -55,7 +55,7 @@ through the same steps as a photo from the glasses.
 **From a release:** download `halo-sudoku-<version>.apk` from
 [Releases](https://github.com/leonmak/halo-sudoku/releases/latest) on the phone and open it. Android asks
 you to allow installs from your browser or file manager the first time. It runs on Android 10 or newer, on
-64-bit ARM phones. Later releases are signed with the same key, so they install over the old version and keep
+64-bit ARM phones (nearly every phone from the last several years). Later releases are signed with the same key, so they install over the old version and keep
 your settings.
 
 **From source:** with the Android SDK installed,

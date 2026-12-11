@@ -14,11 +14,8 @@ android {
         applicationId = "xyz.halo.sudoku"
         minSdk = 29
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
-        // 64-bit ARM (phones) and x86_64 (emulator). Each other ABI would add ~30 MB of
-        // native ONNX Runtime and ML Kit code that no current phone needs.
-        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        versionCode = 2
+        versionName = "0.1.1"
     }
 
     // Release key: a properties file (storeFile, storePassword, keyAlias, keyPassword) kept outside
@@ -37,7 +34,13 @@ android {
     }
 
     buildTypes {
+        // Native ONNX Runtime and ML Kit code is ~30 MB per CPU type. Releases carry only 64-bit ARM
+        // (phones, and emulators on Apple silicon); debug builds add x86_64 for emulators on Intel.
+        debug {
+            ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        }
         release {
+            ndk { abiFilters += listOf("arm64-v8a") }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
