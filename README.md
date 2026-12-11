@@ -9,12 +9,12 @@ Halo (sudoku.lua) ──BLE: 640 px JPEG──► Android: find grid → read di
 
 <table>
 <tr>
-<td width="33%"><img src="docs/app_photo_read.png" alt="The app with a newspaper sudoku photo: the grid outlined in green, the solved grid below"></td>
+<td width="33%"><img src="docs/app_photo_read.png" alt="The app with a 640x480 frame showing a small newspaper sudoku: the grid outlined in green, the solved grid below"></td>
 <td width="33%"><img src="docs/app_solved.png" alt="The solved grid on the phone: printed digits in black, answers in green"></td>
 <td width="33%"><img src="docs/glasses_grid_preview.png" alt="Rendered preview of the answer grid on the glasses' round display"></td>
 </tr>
 <tr>
-<td>The phone finds the grid in the photo (a newspaper puzzle with pencil notes)…</td>
+<td>The phone finds the grid in what Halo's camera would see from 25 cm (640×480, simulated: a newspaper puzzle with pencil notes)…</td>
 <td>…reads the printed digits (black) and solves it (green).</td>
 <td>On the glasses: printed digits grey, answers green (a rendered preview of the round display, not a photo).</td>
 </tr>
@@ -129,6 +129,9 @@ The last two are in the test set as known-hard. They're reported on each run, bu
 - Sideways photo: all 30 read at 90°, solved.
 - Glasses-sized photo, 640×480 with the grid in a third of the frame: 29 of 30 read; the last one is marked
   orange to tap in.
+- The newspaper photo scaled to what Halo's camera would see (`tools/halo_frame.py`: 640×480, 81.2° across,
+  a 10 cm printed grid): from 20 cm (grid 187 px wide) and 25 cm (149 px) all 32 digits read and solved; from
+  30 cm (124 px) 30 read and 2 marked orange to tap in, none wrong.
 
 **Not yet tested on hardware:**
 - Halo's real camera images: orientation, focus distance, how small a puzzle it can read.
